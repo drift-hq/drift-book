@@ -55,6 +55,14 @@ An invalid file is renamed to `config.toml.bak` and defaults are used.
 | Key | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `client_id` | string | `""` | Discord application id. Empty disables rich presence. |
+| `details` | string | `"{title}"` | First line. Accepts `{title}`, `{artist}`, `{artists}`, `{album}`, `{duration}`, `{id}`, `{url}`. |
+| `state` | string | `"{artist}"` | Second line. Same placeholders. |
+| `large_text` | string | `"{album}"` | Hover text on the cover. Same placeholders. |
+| `status_display` | string | `"details"` | `name`, `details` or `state`; anything else means `details`. |
+| `show_cover` | bool | `true` | Send the cover URL. |
+| `show_progress` | bool | `true` | Send start and end timestamps. |
+| `button_label` | string | `"Listen Along"` | Truncated to 32 characters. Empty hides the button. |
+| `button_url` | string | `"{url}"` | Empty hides the button. |
 
 ## `[lastfm]`
 

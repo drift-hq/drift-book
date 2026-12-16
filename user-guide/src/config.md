@@ -95,6 +95,14 @@ See [Playing Your Own Music Files](local-files.md).
 ```toml
 [discord]
 client_id = ""                  # set this to turn on Discord status
+details = "{title}"             # text lines accept {title} {artist} {artists} {album} {duration} {id} {url}
+state = "{artist}"
+large_text = "{album}"          # hover text on the cover
+status_display = "details"      # "name", "details" or "state"
+show_cover = true
+show_progress = true
+button_label = "Listen Along"   # empty label or url hides the button
+button_url = "{url}"
 
 [lastfm]
 api_key = ""                    # set both, then run: drift --lastfm-login
