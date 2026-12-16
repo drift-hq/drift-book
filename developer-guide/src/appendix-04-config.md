@@ -27,7 +27,13 @@ An invalid file is renamed to `config.toml.bak` and defaults are used.
 | Key | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `accent` | string | `"cyan"` | A color name or `"#RRGGBB"`. Names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `gray`, `dark-gray`, `light-red`, `light-green`, `light-yellow`, `light-blue`, `light-magenta`, `light-cyan`, `white`. |
-| `layout` | `1` or `2` | `1` | Other values fall back to 1 with a warning. |
+| `layout` | `1`, `2` or `3` | `1` | Other values fall back to 1 with a warning. |
+| `border` | string | `"plain"` | Border style of the panels in layouts 2 and 3 (and of the list blocks there): `plain`, `rounded`, `double` or `thick`. An unknown name is a parse error. |
+| `list_width` | integer | `70` | Layout 2: percent of the width the list takes, 40 to 85. Out of range falls back to 70 with a warning. |
+| `lyrics_width` | integer | `40` | Percent of the width the `L` lyrics panel takes, 20 to 60. Out of range falls back to 40 with a warning. |
+| `side_panel` | bool | `true` | Layout 2: the lyrics and cover column on the right. |
+| `visualizer` | bool | `true` | Layouts 2 and 3: the visualizer. |
+| `status_bar` | bool | `true` | Layouts 2 and 3: the bottom status bar. |
 
 ## `[audio]`
 

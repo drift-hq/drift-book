@@ -19,7 +19,11 @@ pub fn draw(f: &mut Frame, app: &mut App) {
     app.sixel = None;
     let area = f.area();
     if app.panel_layout() {
-        draw_panels(f, app, area);
+        if app.layout == 3 {
+            draw_dock(f, app, area);
+        } else {
+            draw_panels(f, app, area);
+        }
         draw_overlays(f, app, area);
         return;
     }
@@ -34,7 +38,7 @@ pub fn draw(f: &mut Frame, app: &mut App) {
 }
 ```
 
-`draw` chooses between two structures.
+`draw` chooses between three structures: layout 1 draws inline, layouts 2 and 3 are `draw_panels` and `draw_dock`.
 
 ### Layout 1 (classic)
 
@@ -65,6 +69,29 @@ The side column is chosen by width:
 
 By default the visualizer is an animation driven by the tick counter (`wave(tick, i)`); it does not analyse audio. When `[visualizer] enabled` is on and `App::cava_levels()` returns levels, `draw_visualizer` uses them instead: bar `i` reads `levels[i * levels.len() / bars]`, so any `visualizer.bars` value fits any panel width. `cava.rs` owns the cava child process and a reader thread that keeps the latest frame; `sync_cava` runs every tick and drops a dead process with an error message, which brings the animation back.
 
+### Layout 3 (dock)
+
+`draw_dock` gives the list the whole screen and docks a band along the bottom: a 1-row tab strip, the list, a 9-row band and the same 1-row footer as layout 2.
+
+* The band is drawn only when the window is at least **60** columns wide and **22** rows tall. Otherwise the layout 2 player panel (`draw_panel_player`) is drawn above the list, if the list area is at least 8 rows tall.
+* `draw_dock_band` puts the cover on the left, then the title, artist, progress bar and `dock_controls` in the middle. The visualizer gets its own box on the right when the band is at least **90** columns wide.
+* `split_lyrics_panel` is shared with layout 2. It takes the `L` panel off the right of the list when it is on and the area is at least **70** columns wide.
+
+### Layout options
+
+`[ui]` settings are copied into `App::ui` (a `config::Ui`), so the draw code reads them as `app.ui.*`:
+
+| Field | Used by |
+| --- | --- |
+| `border` | `border_type` and `panel_block` for every panel block in layouts 2 and 3. `list_border` returns the same type for the list, history, playlist and preview blocks, but `Plain` in layout 1. |
+| `list_width` | `draw_panels`: the list gets this percentage and the side column gets the rest. |
+| `lyrics_width` | `split_lyrics_panel` and the layout 1 lyrics panel. |
+| `side_panel` | `draw_panels`: when false the 70/30 split is skipped. |
+| `visualizer` | `draw_panels` (height 0) and `draw_dock_band` (no visualizer box). |
+| `status_bar` | `draw_panels` and `draw_dock`: the footer gets height 0 and `draw_panel_footer` is skipped. |
+
+`Ui::sanitize` checks `layout`, `list_width` and `lyrics_width` and returns one warning that lists every value it reset. A new option that changes how blocks are drawn should go through `border_type` or `panel_block` instead of calling `Block::bordered()` directly, or the `border` setting will miss it.
+
 ### Fullscreen lyrics modes
 
 When `app.mode.is_lyrics()`, `draw` skips the list and uses `draw_lyrics`, `draw_lyrics_artwork`, `draw_lyrics_stage` or `draw_lyrics_card` for the body. The cover-showing modes also hide the player bar. See [Lyrics and Cover Art](ch04-05-lyrics-cover.md).
@@ -88,6 +115,7 @@ After the main layout, `draw_overlays` draws popups on top depending on `mode`: 
 The selected row is marked by **text color and a leading bar, not by a filled background**. That is a deliberate look. The one place a background is used is the current lyric line in the fullscreen lyrics views (`LYRIC_HIGHLIGHT_BG`), and a test asserts that the side-panel lyrics have none. Keep the convention when you add widgets.
 
 The accent comes from `config.ui.accent` and is passed to anything that needs it (`app.accent`).
+The other `[ui]` options are on `app.ui`.
 
 ## Tables and rows
 

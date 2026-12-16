@@ -47,7 +47,7 @@ Commands are typed after `:`. Names are case-insensitive. Arguments with spaces 
 | `:album` | `albums`, `al` | `[query]` | Open the selected song's album, or search albums. |
 | `:playlist` |  | `query` | Search YouTube Music playlists. |
 | `:lyrics` | `ly` |  | Toggle the lyrics panel. |
-| `:layout` |  | `[1|2]` | Switch screen layout, or toggle with no argument. |
+| `:layout` |  | `[1|2|3]` | Switch screen layout, or cycle with no argument. |
 | `:scan` | `rescan` |  | Rescan the music folder for local songs. |
 | `:help` | `h` |  | Open the help. |
 

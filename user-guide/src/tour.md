@@ -1,6 +1,6 @@
 # A Tour of the Screen
 
-Drift has two looks, called **layouts**. You start in Layout 1, the classic one.
+Drift has three looks, called **layouts**. You start in Layout 1, the classic one.
 
 ## Layout 1: the classic
 
@@ -63,6 +63,31 @@ Press `Ctrl-L` (or type `:layout 2`) to try the grid layout. It shows everything
 ```
 
 The right column (lyrics and cover) needs a window at least 90 characters wide. The visualizer needs about 18 rows. Smaller windows just leave them out. See [Layouts and Colors](layouts.md) for details.
+
+## Layout 3: the dock
+
+Press `Ctrl-L` again (or type `:layout 3`) for the dock. The list takes the whole screen and a wide "now playing" band sits along the bottom:
+
+```text
+┌──────────────────────────────────────────────────────────────────┐
+│                  Results  Queue  Playlists  …                    │
+│ Artist     Title                    Album                  Time  │
+│ Daft Punk  Get Lucky                RAM                    6:09  │
+│ Daft Punk  One More Time            Discovery              5:20  │
+│                                                                  │
+├──────────────────────────────────────────────────────────────────┤
+│ ┌───────┐   Get Lucky  ♥                       ▂▃▅▇▅▃▂         │
+│ │ cover │   Daft Punk                                            │
+│ └───────┘   1:12 ━━━━━━━━────────── -4:57                        │
+│             ▶  ⇄  ↻  vol ▮▮▮▮▮▯                                  │
+├──────────────────────────────────────────────────────────────────┤
+│ NORMAL            ● playing      12 songs · 48 min               │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+The band needs a window at least 60 characters wide and 22 rows tall. Smaller windows get the Layout 2 player bar above the list instead. Press `L` for a lyrics panel on the right of the list.
+
+You can change borders, panel widths and which parts show. See [Layouts and Colors](layouts.md#tuning-the-layouts).
 
 ## The status line
 

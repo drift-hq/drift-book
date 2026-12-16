@@ -65,9 +65,9 @@ Only `Normal` mode uses the configurable keymap. Every other mode has its own fi
 
 `Mode::is_lyrics()` is true for the four fullscreen lyric modes, and `Mode::shows_cover()` is true for the three that also draw the cover. The UI uses them to hide the player bar and choose a renderer.
 
-## Panel layout vs. layouts 1 and 2
+## Panel layout vs. layouts 1, 2 and 3
 
-Do not confuse *modes* with the **screen layout** (`app.layout`, 1 or 2). Layout 1 is the classic tabs, list and player bar. Layout 2 is the grid of bordered panels. `App::panel_layout()` is true when `layout == 2` and the mode is not one of the fullscreen lyrics modes, because those look the same in both layouts.
+Do not confuse *modes* with the **screen layout** (`app.layout`, 1, 2 or 3). Layout 1 is the classic tabs, list and player bar. Layout 2 is the grid of bordered panels. Layout 3 is the dock: a full-screen list with a now-playing band. `App::panel_layout()` is true when `layout` is 2 or 3 and the mode is not one of the fullscreen lyrics modes, because those look the same in both layouts.
 
 ## The `screen_key`
 

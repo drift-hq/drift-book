@@ -49,14 +49,20 @@ popular_first = false    # when you press ga, list the artist's most popular son
 ```toml
 [ui]
 accent = "cyan"          # a color name, or a hex value like "#FF8800"
-layout = 1               # 1 = classic, 2 = panels
+layout = 1               # 1 = classic, 2 = panels, 3 = dock
+border = "plain"         # panel borders in layouts 2 and 3: plain, rounded, double, thick
+list_width = 70          # layout 2: percent of the width for the list, 40 to 85
+lyrics_width = 40        # percent of the width for the L lyrics panel, 20 to 60
+side_panel = true        # layout 2: the lyrics and cover column
+visualizer = true        # layouts 2 and 3: the visualizer
+status_bar = true        # layouts 2 and 3: the bottom status bar
 ```
 
-See [Layouts and Colors](layouts.md) for the color names.
+See [Layouts and Colors](layouts.md) for the color names and what each layout setting does.
 
 ```toml
 [visualizer]
-enabled = false                 # true: drive the layout 2 visualizer with cava
+enabled = false                 # true: drive the layout 2 and 3 visualizer with cava
 command = "cava"                # the cava program to run
 bars = 32                       # how many bars cava computes, 1 to 256
 ```
@@ -186,7 +192,13 @@ popular_first = false    # ga lists the artist's most popular songs first
 
 [ui]
 accent = "cyan"          # color name or "#RRGGBB"
-layout = 1               # 1 = classic, 2 = panels
+layout = 1               # 1 = classic, 2 = panels, 3 = dock
+border = "plain"         # panel borders in layouts 2 and 3: plain, rounded, double, thick
+list_width = 70          # layout 2: percent of the width for the list, 40 to 85
+lyrics_width = 40        # percent of the width for the L lyrics panel, 20 to 60
+side_panel = true        # layout 2: the lyrics and cover column
+visualizer = true        # layouts 2 and 3: the visualizer
+status_bar = true        # layouts 2 and 3: the bottom status bar
 
 [audio]
 download = false                # true: save each song to the cache before playing

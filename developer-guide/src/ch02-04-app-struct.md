@@ -24,7 +24,7 @@
 | `menu_*`, `artist_opts`, `picks`, `pick_*`, `info_track` | Popups. |
 | `count`, `pending` | A numeric prefix such as `5` in `5j`, and keys of an unfinished sequence such as the first `g` of `gg`. |
 | `help_page`, `help_scroll` | The help screen. |
-| `queue_sidebar`, `layout`, `accent` | Presentation settings. |
+| `queue_sidebar`, `layout`, `accent`, `ui` | Presentation settings. `ui` is the whole `[ui]` section. |
 | `status`, `busy`, `download_status`, `tick` | Toasts, the spinner and the download indicator. |
 
 ## Playback
