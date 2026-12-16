@@ -38,6 +38,7 @@ You don't have to read it in order.
 
 * **New here?** Read [Installing Drift](install.md), then [Your First Five Minutes](first-five-minutes.md). That is all you need to start listening.
 * **Looking for something?** Use the search box at the top left, or press `s` while reading. The [Cheat Sheet](cheat-sheet.md) lists every key you will use day to day on one page.
+* **Want to do something specific?** [How Do I…?](how-do-i.md) lists common tasks and where they are explained.
 * **Something wrong?** Go to [Troubleshooting](troubleshooting.md).
 
 > [!TIP]

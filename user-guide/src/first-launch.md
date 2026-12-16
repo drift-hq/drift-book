@@ -30,7 +30,7 @@ Keys on the setup screen are shown at the bottom. Answers you type go in a box; 
 
 ## Where do my answers go?
 
-The setup writes a settings file called `config.toml` (on Linux, `~/.config/drift/config.toml`). You can open it in any text editor later. Drift never rewrites it behind your back, so your own edits and comments are safe. See [The Settings File](config.md).
+The setup writes a settings file called `config.toml`. On Linux it is `~/.config/drift/config.toml`, on macOS `~/Library/Application Support/drift/config.toml`, and on Windows `%APPDATA%\drift\config.toml`. You can open it in any text editor later. Drift never rewrites it behind your back, so your own edits and comments are safe. See [The Settings File](config.md).
 
 ## Running the setup again
 
@@ -40,6 +40,8 @@ The setup only appears when there is no settings file. To see it again, move you
 $ mv ~/.config/drift/config.toml ~/.config/drift/config.toml.old
 $ drift
 ```
+
+On macOS and Windows, rename `config.toml` in the folder listed above, then start Drift.
 
 It also only runs in a real terminal, so it will never get in the way of scripts.
 

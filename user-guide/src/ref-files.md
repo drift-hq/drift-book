@@ -1,6 +1,14 @@
 # Where Drift Keeps Its Files
 
-Defaults on Linux. macOS and Windows use the platform's own config, cache and local-data folders. `DRIFT_CONFIG_DIR` and `DRIFT_STATE_DIR` override the first two (see below); Drift adds a `drift` subfolder inside either.
+Drift uses three folders, each with a `drift` subfolder inside. The table below shows the Linux paths. On other systems they are:
+
+| Folder | Linux | macOS | Windows |
+| --- | --- | --- | --- |
+| config | `~/.config/drift/` | `~/Library/Application Support/drift/` | `%APPDATA%\drift\` |
+| state | `~/.local/state/drift/` | `~/Library/Application Support/drift/` | `%LOCALAPPDATA%\drift\` |
+| cache | `~/.cache/drift/` | `~/Library/Caches/drift/` | `%LOCALAPPDATA%\drift\` |
+
+On Linux, the `XDG_CONFIG_HOME`, `XDG_STATE_HOME` and `XDG_CACHE_HOME` variables are respected. `DRIFT_CONFIG_DIR` and `DRIFT_STATE_DIR` override the config and state folders (see below).
 
 | What | File | Folder |
 | --- | --- | --- |

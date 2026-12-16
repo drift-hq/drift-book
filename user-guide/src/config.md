@@ -6,10 +6,11 @@ Drift keeps its settings in a plain text file called **`config.toml`**. You can 
 
 | System | Location |
 | --- | --- |
-| Linux | `~/.config/drift/config.toml` |
-| macOS / Windows | Drift's folder in your system's config location (run the setup, or search for `config.toml`) |
+| Linux | `~/.config/drift/config.toml` (or `$XDG_CONFIG_HOME/drift/` if you set it) |
+| macOS | `~/Library/Application Support/drift/config.toml` |
+| Windows | `%APPDATA%\drift\config.toml`, usually `C:\Users\<you>\AppData\Roaming\drift\` |
 
-If you skipped the first-launch setup, there isn't a file yet. Just create it.
+If you skipped the first-launch setup, there isn't a file yet. Just create it, or start from the [complete example](#a-complete-example) below.
 
 ## How it works
 
@@ -145,5 +146,69 @@ layout = 2
 [local]
 dir = "~/Music"
 ```
+
+## A complete example
+
+This file sets every option to its default, with a comment on each. Copy it to start your own, then delete the lines you don't change. Lines starting with `#` are switched off.
+
+```toml
+# Drift settings. Every line is optional; anything missing uses the default.
+# Restart Drift after editing.
+
+[playback]
+volume = 80              # starting volume, 0 to 100
+shuffle = false          # start with shuffle on
+repeat = "off"           # "off", "all" or "one"
+autoplay = false         # keep playing the results after the queue ends
+restore_session = true   # bring back the queue and position next time
+seek_step = 5.0          # seconds per h / l press
+volume_step = 5.0        # volume change per + / - press
+
+[artist]
+popular_first = false    # ga lists the artist's most popular songs first
+
+[ui]
+accent = "cyan"          # color name or "#RRGGBB"
+layout = 1               # 1 = classic, 2 = panels
+
+[audio]
+download = false                # true: save each song to the cache before playing
+download_max_minutes = 15       # longer songs are streamed anyway (0 = no limit)
+download_dir = "~/Music/drift"  # where D, gd and gD save songs
+cookies_from_browser = ""       # e.g. "firefox", only if YouTube asks you to sign in
+stream_client = ""              # advanced: yt-dlp YouTube client, empty = automatic
+
+[local]
+enabled = true                  # show the Local Files playlist
+dir = ""                        # empty = use download_dir
+playlist = "Local Files"        # name in the Playlists tab
+recursive = true                # look in subfolders
+prefer_local = true             # play songs from disk when you have them
+extensions = ["opus", "webm", "m4a", "mp3", "flac", "ogg", "wav", "aac", "mka"]
+
+[discord]
+client_id = ""                  # your Discord application id turns on rich presence
+
+[lastfm]
+api_key = ""                    # set both, then run: drift --lastfm-login
+api_secret = ""
+
+[listenbrainz]
+token = ""                      # your ListenBrainz user token
+
+# A desktop notification for every new song:
+# [[hooks]]
+# event = "song_start"
+# command = "notify-send"
+# args = ["{title}", "{artist}"]
+# timeout = 30                  # seconds, 0 = no limit
+
+# Change keys here, see Changing Keys:
+# [keys]
+# quit = "ctrl+q"
+```
+
+> [!WARNING]
+> Once you fill in Last.fm or ListenBrainz keys, keep this file private and don't paste it into bug reports unedited.
 
 The full table of settings is in [All Settings](ref-settings.md).

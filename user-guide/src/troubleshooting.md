@@ -109,8 +109,41 @@ That's fine. Only the first window saves and restores your session. Playlists an
 
 ## Still stuck?
 
-Open an issue at <https://github.com/drift-hq/drift/issues>. Please include:
+Open an issue at <https://github.com/drift-hq/drift/issues>. The more of the following you include, the faster it can be fixed.
 
-* your Drift version (`drift --version`) and the output of `drift --check`;
-* your operating system and terminal;
-* what you did, what you expected and what happened (including any message in the status line).
+### Collecting information for a bug report
+
+1. **Versions.** Run these and paste the output:
+
+   ```console
+   $ drift --version
+   $ drift --check
+   $ mpv --version | head -1
+   ```
+
+   `drift --check` also shows your yt-dlp version.
+
+2. **Your system.** The operating system and version, the terminal (Kitty, Alacritty, Windows Terminal...), and how you installed Drift (AUR, install script, download, Nix, source).
+
+3. **What happened.** What you did, step by step, what you expected, and what you got instead. Copy any message from the status line word for word.
+
+4. **Messages after quitting.** Drift has no log file. Errors that happen while it shuts down are printed in the terminal after the player closes, as lines starting with `error:`, `warning:` or `drift:`. Copy those too.
+
+5. **Playback problems.** If a song won't play, include its YouTube link (press `G`, then `i` for Song info) and try the song directly with yt-dlp:
+
+   ```console
+   $ yt-dlp -F "https://music.youtube.com/watch?v=VIDEO_ID"
+   ```
+
+   Include the end of the output if it fails.
+
+6. **Settings, if they might matter.** Paste the relevant part of `config.toml`. Remove `api_key`, `api_secret`, `token` and `client_id` values first.
+
+> [!TIP]
+> To check whether your settings cause the problem, start Drift with an empty, temporary folder:
+>
+> ```console
+> $ DRIFT_CONFIG_DIR=/tmp/drift-test DRIFT_STATE_DIR=/tmp/drift-test drift
+> ```
+>
+> If the problem goes away, it's in your settings or library files.

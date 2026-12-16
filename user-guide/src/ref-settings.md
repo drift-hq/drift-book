@@ -1,6 +1,6 @@
 # All Settings
 
-`config.toml` lives in the config directory (`~/.config/drift/` on Linux). Every section and key is optional; missing ones use the defaults below. Restart Drift after editing. Drift never rewrites your file. See [The Settings File](config.md) for a friendlier walk-through.
+`config.toml` lives in the config directory: `~/.config/drift/` on Linux, `~/Library/Application Support/drift/` on macOS and `%APPDATA%\drift\` on Windows (see [Where Drift Keeps Its Files](ref-files.md)). Every section and key is optional; missing ones use the defaults below. Restart Drift after editing. Drift never rewrites your file. See [The Settings File](config.md) for a friendlier walk-through.
 
 An invalid file is renamed to `config.toml.bak` and defaults are used.
 

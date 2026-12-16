@@ -47,6 +47,7 @@
 
 # Help
 
+- [How Do I…?](how-do-i.md)
 - [Troubleshooting](troubleshooting.md)
 - [Frequently Asked Questions](faq.md)
 
