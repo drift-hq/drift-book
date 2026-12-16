@@ -1,0 +1,37 @@
+[book]
+title = "The Drift Developer Guide"
+authors = ["The Drift contributors"]
+description = "How Drift works inside, how to extend it, and how to contribute."
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "coal"
+git-repository-url = "https://github.com/drift-hq/drift"
+git-repository-icon = "fab-github"
+edit-url-template = "https://github.com/drift-hq/drift-book/edit/main/developer-guide/src/{path}"
+additional-css = ["theme/listing.css"]
+smart-punctuation = true
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.playground]
+runnable = false
+
+[output.html.search]
+limit-results = 20
+use-boolean-and = true
+boost-title = 2
+boost-hierarchy = 2
+boost-paragraph = 1
+expand = true
+heading-split-level = 2
+
+[output.html.print]
+enable = true

@@ -1,0 +1,45 @@
+span.caption {
+    font-size: 0.8em;
+    font-weight: 600;
+    display: block;
+    margin: 1.4em 0 0.4em;
+}
+
+span.filename {
+    display: block;
+    font-size: 0.85em;
+    font-style: italic;
+    margin: 1.2em 0 0.2em;
+}
+
+span.filename + pre,
+span.caption + pre {
+    margin-top: 0.3em;
+}
+
+.content table td:first-child code,
+.content table th:first-child {
+    white-space: nowrap;
+}
+
+.content img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 1.6em 0;
+    text-align: center;
+}
+
+figure img {
+    border-radius: 6px;
+    border: 1px solid var(--quote-border);
+    background: #fbfaf7;
+}
+
+figcaption {
+    font-size: 0.85em;
+    margin-top: 0.5em;
+    color: var(--icons);
+}
