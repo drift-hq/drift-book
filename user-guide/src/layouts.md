@@ -24,10 +24,23 @@ Switching while Drift is running lasts until you quit.
 * The **tabs**, centered.
 * The **list** on the left (about 70% of the width) with Artist, Title, Album and Time.
 * **Lyrics** and **cover art** stacked on the right (about 30%).
-* A **visualizer** under the list: a little animation that follows play and pause. It does not analyze your audio.
+* A **visualizer** under the list: a little animation that follows play and pause. It does not analyze your audio unless you turn on [cava](#real-audio-with-cava).
 * A **status bar** at the bottom: the mode, a small indicator (spinner, pending keys or play state), messages, and how many songs and how long the current list is.
 
 If your window is narrower than about 90 characters, the right column is dropped. If it is shorter than about 18 rows, the visualizer is dropped.
+
+### Real audio with cava
+
+Install [cava](https://github.com/karlstav/cava) and set this in `config.toml`:
+
+```toml
+[visualizer]
+enabled = true
+```
+
+Drift then starts cava itself, with a generated `cava.conf` in its config folder, and draws cava's levels instead of the animation. `command` names the cava program and `bars` (1 to 256) sets how many bars it computes. The panel scales them to fit.
+
+cava listens to your system audio, so the bars also react to other programs, not only Drift. If cava is missing or stops, Drift shows a message and goes back to the animation.
 
 > [!NOTE]
 > This layout is inspired by [rmpc](https://github.com/mierak/rmpc).

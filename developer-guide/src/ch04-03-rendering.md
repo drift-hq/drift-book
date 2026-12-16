@@ -63,7 +63,7 @@ The side column is chosen by width:
 * The body splits 70% / 30% only when it is at least **90** columns wide. The right column holds lyrics and cover art.
 * A spectrum visualizer appears under the list when the body is at least **18** rows tall, with a height of a quarter of the body, clamped to 5 to 9 rows.
 
-The visualizer is an animation driven by the tick counter (`wave(tick, i)`); it does not analyse audio.
+By default the visualizer is an animation driven by the tick counter (`wave(tick, i)`); it does not analyse audio. When `[visualizer] enabled` is on and `App::cava_levels()` returns levels, `draw_visualizer` uses them instead: bar `i` reads `levels[i * levels.len() / bars]`, so any `visualizer.bars` value fits any panel width. `cava.rs` owns the cava child process and a reader thread that keeps the latest frame; `sync_cava` runs every tick and drops a dead process with an error message, which brings the animation back.
 
 ### Fullscreen lyrics modes
 

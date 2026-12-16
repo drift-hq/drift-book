@@ -38,6 +38,7 @@ drift/
 | `player.rs` | 1006 | mpv process and JSON IPC, yt-dlp stream resolution and caching, downloads. |
 | `config.rs` | 896 | `config.toml` types, defaults, validation, rendering for the wizard, legacy migration. |
 | `scrobble.rs` | 705 | Service-independent scrobbling: when a play counts, the on-disk retry queue, worker threads. |
+| `cava.rs` | 111 | Runs cava with a generated config and keeps its latest bar levels for the layout 2 visualizer. |
 | `lastfm.rs` | 482 | Last.fm backend and sign-in flow. |
 | `listenbrainz.rs` | 227 | ListenBrainz backend. |
 | `command.rs` | 480 | Parses `:` command lines into `Command` values. |

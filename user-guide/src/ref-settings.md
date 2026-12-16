@@ -105,6 +105,11 @@ volume_step = 5.0
 accent = "cyan"
 layout = 1
 
+[visualizer]
+enabled = false
+command = "cava"
+bars = 32
+
 [audio]
 download = false
 download_max_minutes = 15

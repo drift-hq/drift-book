@@ -13,6 +13,7 @@ pub struct Config {
     pub playback: Playback,
     pub artist: Artist,
     pub ui: Ui,
+    pub visualizer: Visualizer,
     pub discord: Discord,
     pub lastfm: Lastfm,
     pub listenbrainz: Listenbrainz,
@@ -48,6 +49,7 @@ Sanitising fixes values that parse but make no sense:
 * `playback.volume` is clamped to 100.
 * `seek_step` and `volume_step` must be finite and above zero, otherwise 5; `volume_step` is capped at 100.
 * `ui.layout` must be 1 or 2, otherwise 1, with a warning.
+* `visualizer.command` must not be blank (otherwise `cava`) and `visualizer.bars` must be 1 to 256 (otherwise 32), with a warning.
 
 The `[keys]` section is converted into a `Keymap` by `Keymap::build`. If it fails (unknown action, bad key name, two actions on one key, or one sequence being the prefix of another), the warning explains and **the default keys are used** so that Drift is still usable.
 

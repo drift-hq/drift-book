@@ -54,6 +54,15 @@ layout = 1               # 1 = classic, 2 = panels
 
 See [Layouts and Colors](layouts.md) for the color names.
 
+```toml
+[visualizer]
+enabled = false                 # true: drive the layout 2 visualizer with cava
+command = "cava"                # the cava program to run
+bars = 32                       # how many bars cava computes, 1 to 256
+```
+
+See [Layouts and Colors](layouts.md#real-audio-with-cava).
+
 ### Streaming and downloading
 
 ```toml
