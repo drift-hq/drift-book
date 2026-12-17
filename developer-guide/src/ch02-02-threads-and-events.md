@@ -100,7 +100,7 @@ A shared `Arc<Mutex<App>>` would be simpler to write at first. It would also mea
 * `App`'s fields need no locks, so most of the code is plain `&mut self` methods;
 * tests can build an `App`, call methods and inspect fields directly.
 
-The few pieces of truly shared data are small and process-wide: the stream URL cache and the in-flight set in `player.rs`, and the local file index in `local.rs`. Each is behind a `Mutex` or `RwLock` and is only touched in short critical sections.
+The few pieces of truly shared data are small and process-wide: the stream URL cache and the in-flight set in `media/ytdlp.rs`, and the local file index in `media/local.rs`. Each is behind a `Mutex` or `RwLock` and is only touched in short critical sections.
 
 ## Panics in workers
 

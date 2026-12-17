@@ -1,6 +1,6 @@
 # Scrobbling
 
-"Scrobbling" means telling a service such as Last.fm or ListenBrainz what you listened to. Drift supports both, can run both at once, and shares one implementation of the hard parts in `src/scrobble.rs`. A service only has to implement a small trait.
+"Scrobbling" means telling a service such as Last.fm or ListenBrainz what you listened to. Drift supports both, can run both at once, and shares one implementation of the hard parts in `src/integrations/scrobble/mod.rs`. A service only has to implement a small trait.
 
 ## Architecture
 
@@ -22,7 +22,7 @@
 
 `Tracker` implements Last.fm's rules, which ListenBrainz users also expect:
 
-<span class="filename">Filename: src/scrobble.rs</span>
+<span class="filename">Filename: src/integrations/scrobble/mod.rs</span>
 
 ```rust,ignore
 fn qualifies(length: Option<f64>, listened: f64) -> bool {
@@ -47,7 +47,7 @@ Repeat-one starts a new `Play` each round (through `record_play` calling `start`
 
 ## The `Backend` trait
 
-<span class="filename">Filename: src/scrobble.rs</span>
+<span class="filename">Filename: src/integrations/scrobble/mod.rs</span>
 
 ```rust,ignore
 pub trait Backend: Send {
@@ -84,7 +84,7 @@ The artist submitted is the **first** of `artist_names()`, not the joined credit
 
 ## Last.fm specifics
 
-`src/lastfm.rs` signs requests with the API key and shared secret (the user supplies their own), stores the session key in `lastfm.json` in the config directory, and implements the sign-in:
+`src/integrations/lastfm.rs` signs requests with the API key and shared secret (the user supplies their own), stores the session key in `lastfm.json` in the config directory, and implements the sign-in:
 
 1. `begin_login` requests a token and builds the authorization URL;
 2. the user opens it in a browser and approves;
@@ -94,7 +94,7 @@ The artist submitted is the **first** of `artist_names()`, not the joined credit
 
 ## ListenBrainz specifics
 
-`src/listenbrainz.rs` is small because ListenBrainz needs only a user token: a `Backend` that posts listens, in batches (the server allows 1000, Drift sends fewer and falls back to one at a time on rejection).
+`src/integrations/listenbrainz.rs` is small because ListenBrainz needs only a user token: a `Backend` that posts listens, in batches (the server allows 1000, Drift sends fewer and falls back to one at a time on rejection).
 
 ## Adding a service
 

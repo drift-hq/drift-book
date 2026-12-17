@@ -1,6 +1,6 @@
 # C - Command Reference
 
-Commands are typed after `:`. Names are case-insensitive. Arguments with spaces may be quoted. This table is derived from the `parse` function in `src/command.rs`. Only the **primary** name is completed with Tab; aliases still work.
+Commands are typed after `:`. Names are case-insensitive. Arguments with spaces may be quoted. This table is derived from the `parse` function in `src/app/command.rs`. Only the **primary** name is completed with Tab; aliases still work.
 
 | Command | Aliases | Arguments | What it does |
 | --- | --- | --- | --- |

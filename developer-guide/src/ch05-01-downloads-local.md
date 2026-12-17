@@ -19,7 +19,7 @@ Downloading and local playback are two halves of one feature: save songs, then p
 
 `start_download` refuses to start if one is already running (`download_status` is set), resolves the download directory (`audio.download_dir`), and spawns one thread that calls `download::run`.
 
-<span class="filename">Filename: src/download.rs</span>
+<span class="filename">Filename: src/media/download.rs</span>
 
 ```rust,ignore
 pub fn run(
@@ -31,7 +31,7 @@ pub fn run(
 
 `run` is deliberately generic: it takes two closures and has no idea about yt-dlp or channels. It removes duplicate ids, calls `progress(index, total)` before each song (returning `false` cancels, which happens when the receiver is gone), calls `save` and counts successes and failures. A failure never stops the batch; only the first error message is kept. Its tests use plain closures.
 
-The real closures call `player::download_track`, which runs yt-dlp with `--no-overwrites`, `-f bestaudio` and the output template `Artist - Title [id].%(ext)s`, with unsafe filename characters cleaned by `download_component`. The id is validated first, so a corrupt track cannot inject odd arguments. Files keep their original container (`.webm`, `.m4a`), so no ffmpeg is needed.
+The real closures call `ytdlp::download_track`, which runs yt-dlp with `--no-overwrites`, `-f bestaudio` and the output template `Artist - Title [id].%(ext)s`, with unsafe filename characters cleaned by `download_component`. The id is validated first, so a corrupt track cannot inject odd arguments. Files keep their original container (`.webm`, `.m4a`), so no ffmpeg is needed.
 
 Progress arrives as `AppEvent::DownloadProgress`, and the end as `DownloadFinished`, which rescans the local folder, fires the `download_finished` hook with `directory`, `saved`, `failed` and `error`, and shows a summary.
 
@@ -40,7 +40,7 @@ Progress arrives as `AppEvent::DownloadProgress`, and the end as `DownloadFinish
 
 ## Local files
 
-`src/local.rs` indexes a music folder.
+`src/media/local.rs` indexes a music folder.
 
 ### Scanning
 

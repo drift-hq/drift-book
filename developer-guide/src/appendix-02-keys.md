@@ -1,6 +1,6 @@
 # B - Key Binding Reference
 
-Default bindings for the main view, taken from `DEFAULTS` in `src/keys.rs`. The first column is the name to use in the `[keys]` section of `config.toml`. See [Key Handling and the Keymap](ch04-01-keys.md) for the rules and key syntax.
+Default bindings for the main view, taken from `DEFAULTS` in `src/config/keys.rs`. The first column is the name to use in the `[keys]` section of `config.toml`. See [Key Handling and the Keymap](ch04-01-keys.md) for the rules and key syntax.
 
 | Config name | `Action` | Default keys | Needs a row |
 | --- | --- | --- | :---: |

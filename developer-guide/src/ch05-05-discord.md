@@ -1,6 +1,6 @@
 # Discord Rich Presence
 
-`src/discord.rs` shows the current song in your Discord status. It is off unless `[discord] client_id` is set.
+`src/integrations/discord.rs` shows the current song in your Discord status. It is off unless `[discord] client_id` is set.
 
 ## Design
 

@@ -70,6 +70,6 @@ Every loader returns `(value, Option<String>)`: a usable value plus an optional 
 
 ## Why `impl App` is spread over many files
 
-Rust allows `impl` blocks in any module that can see the type. `src/app/` uses that to give each topic its own file (`queue.rs`, `playlists.rs`, `sleep.rs`, and so on), all adding methods to the same struct. The files are children of `app`, so they can reach the struct's private fields; methods that only the `app` module needs are `pub(super)`, and only the few that `main.rs` and `ui.rs` call are `pub`.
+Rust allows `impl` blocks in any module that can see the type. `src/app/` uses that to give each topic its own file (`queue.rs`, `playlists.rs`, `sleep.rs`, and so on), all adding methods to the same struct. The files are children of `app`, so they can reach the struct's private fields; methods that only the `app` module needs are `pub(super)`, and only the few that `main.rs` and `ui/` call are `pub`.
 
 When you add a feature, put its methods in the file that matches its topic, or add a new file and declare it in `mod.rs`.

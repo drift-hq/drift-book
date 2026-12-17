@@ -1,6 +1,6 @@
 # Media Controls
 
-`src/mpris.rs` makes Drift appear in the system's media UI and respond to media keys. Despite the file name (MPRIS is the Linux standard), it covers three platforms through the [souvlaki](https://crates.io/crates/souvlaki) crate:
+`src/integrations/mpris.rs` makes Drift appear in the system's media UI and respond to media keys. Despite the file name (MPRIS is the Linux standard), it covers three platforms through the [souvlaki](https://crates.io/crates/souvlaki) crate:
 
 | Platform | System feature | Notes |
 | --- | --- | --- |
@@ -10,7 +10,7 @@
 
 ## The public surface
 
-<span class="filename">Filename: src/mpris.rs</span>
+<span class="filename">Filename: src/integrations/mpris.rs</span>
 
 ```rust,ignore
 pub enum Cmd {

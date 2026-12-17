@@ -1,6 +1,6 @@
 # Event Hooks
 
-Hooks let users run their own programs when something happens. This chapter is about the implementation in `src/hooks.rs`. For the user-facing syntax, examples and troubleshooting, see the [hooks guide](appendix-07-hooks.md).
+Hooks let users run their own programs when something happens. This chapter is about the implementation in `src/integrations/hooks.rs`. For the user-facing syntax, examples and troubleshooting, see the [hooks guide](appendix-07-hooks.md).
 
 ## Pieces
 

@@ -2,7 +2,7 @@
 
 **Goal:** a new main-view action, for example `toggle_mute` bound to `m`.
 
-1. **Declare it.** Add a variant to `enum Action` in `src/keys.rs`.
+1. **Declare it.** Add a variant to `enum Action` in `src/config/keys.rs`.
 2. **Name and default it.** Add a row to `DEFAULTS`:
 
    ```rust,ignore
@@ -14,7 +14,7 @@
 4. **Say whether it needs a row.** If it makes no sense on an empty list or when a filter hides every row, add it to `Action::needs_row()`.
 5. **Use the count if it makes sense.** `run_action` receives `n: Option<usize>`; actions such as `MoveDown` and `SeekForward` use it.
 6. **Document it.**
-   * the help tables in `src/ui.rs` (`HELP_NAV`, `HELP_PLAY`, `HELP_LIBRARY`, ...);
+   * the help tables in `src/ui/help.rs` (`HELP_NAV`, `HELP_PLAY`, `HELP_LIBRARY`, ...);
    * the keybind tables and the *Custom keys* action table in `README.md`;
    * [Appendix B](appendix-02-keys.md) of this book;
    * `CHANGELOG.md`.

@@ -1,6 +1,6 @@
 # Rendering with ratatui
 
-All drawing is in `src/ui.rs`, a single file of about 3,600 lines. It is one entry point plus many small `draw_*` functions.
+All drawing is in `src/ui/`. `mod.rs` holds the entry point, the shared styles and the overlay routing, and every other file draws one area (see [Project Layout](ch01-04-project-layout.md)). It is one entry point plus many small `draw_*` functions.
 
 ## Immediate mode
 
@@ -12,7 +12,7 @@ Drift's drawing code therefore follows a simple discipline:
 
 ## The entry point
 
-<span class="filename">Filename: src/ui.rs</span>
+<span class="filename">Filename: src/ui/mod.rs</span>
 
 ```rust,ignore
 pub fn draw(f: &mut Frame, app: &mut App) {
@@ -102,7 +102,7 @@ After the main layout, `draw_overlays` draws popups on top depending on `mode`: 
 
 ## Style conventions
 
-`ui.rs` begins with a handful of style helpers so that the look stays consistent:
+`ui/mod.rs` begins with a handful of style helpers so that the look stays consistent:
 
 | Helper | Style |
 | --- | --- |
@@ -121,11 +121,11 @@ The other `[ui]` options are on `app.ui`.
 
 Lists are ratatui `Table`s. `track_rows` builds the rows for a slice of tracks, marking the playing song and showing a `♥` for liked ones; `track_table` adds the header and column widths; `render_rows` renders only the visible window using the view's `TableState`.
 
-Selection state lives in `App`, not in `ui.rs`: `app.states[view.idx()]` is a `TableState` per view, and `pl_state` is for an open playlist. The selection helpers in `src/app/selection.rs` (`selected`, `set_selected`, `move_sel`, `select_position`) are the only code that changes them, so cursor rules (clamping, filter-aware movement) are in one place.
+Selection state lives in `App`, not in `ui/`: `app.states[view.idx()]` is a `TableState` per view, and `pl_state` is for an open playlist. The selection helpers in `src/app/selection.rs` (`selected`, `set_selected`, `move_sel`, `select_position`) are the only code that changes them, so cursor rules (clamping, filter-aware movement) are in one place.
 
 ## Width, not length
 
-Terminals count **cells**, not characters. CJK characters take two cells and some symbols take zero. `ui.rs` uses `unicode-width` through `cell_width` and `truncate_cells`, which cuts text to fit a width and appends `…`:
+Terminals count **cells**, not characters. CJK characters take two cells and some symbols take zero. `ui/cover.rs` uses `unicode-width` through `cell_width` and `truncate_cells`, which cuts text to fit a width and appends `…`:
 
 ```rust,ignore
 assert_eq!(truncate_cells("abcdef", 4), "abc…");

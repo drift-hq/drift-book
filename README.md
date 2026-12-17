@@ -63,7 +63,7 @@ Style for each book:
 
 ## Keeping in sync with Drift
 
-Some pages come from the Drift repository: the hooks guide, the MPRIS guide, the changelog and the default key tables (generated from `src/keys.rs`). After a change to Drift, run:
+Some pages come from the Drift repository: the hooks guide, the MPRIS guide, the changelog and the default key tables (generated from `src/config/keys.rs`). After a change to Drift, run:
 
 ```sh
 scripts/sync.py /path/to/drift

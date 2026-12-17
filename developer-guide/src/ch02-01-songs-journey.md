@@ -41,7 +41,7 @@ On its next loop iteration, `main.rs` drains the channel and hands each event to
 
 ## 6. The stream is resolved
 
-`player::resolve_stream` returns a cached URL if it has one (they live for four hours). Otherwise it runs `yt-dlp -g` for the song with the fast `visionos` client and falls back to the default client. The thread sends `AppEvent::Stream { id, result }`.
+`ytdlp::resolve_stream` returns a cached URL if it has one (they live for four hours). Otherwise it runs `yt-dlp -g` for the song with the fast `visionos` client and falls back to the default client. The thread sends `AppEvent::Stream { id, result }`.
 
 `on_stream` checks that `want` still equals this id, since you may have skipped on, clears `want`, and tells mpv to `loadfile` the URL with the right User-Agent.
 

@@ -1,10 +1,10 @@
 # Configuration
 
-Everything the user can set lives in one TOML file, `config.toml`, in the config directory. `src/config.rs` defines its shape. The user-facing reference is [Appendix D](appendix-04-config.md); this chapter explains how the code treats it.
+Everything the user can set lives in one TOML file, `config.toml`, in the config directory. `src/config/mod.rs` defines its shape. The user-facing reference is [Appendix D](appendix-04-config.md); this chapter explains how the code treats it.
 
 ## One struct per section
 
-<span class="filename">Filename: src/config.rs</span>
+<span class="filename">Filename: src/config/mod.rs</span>
 
 ```rust,ignore
 #[derive(Debug, Clone, Default, Deserialize)]

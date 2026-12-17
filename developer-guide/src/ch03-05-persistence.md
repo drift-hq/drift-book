@@ -9,13 +9,13 @@ Drift keeps four kinds of data on disk. All of them are plain files, and all of 
 | Last.fm session | `lastfm.rs` | `lastfm.json` | JSON | config |
 | Saved session (queue, position) | `session.rs` | `session.json` | JSON | state |
 | Listening history | `history.rs` | `history.json` | JSON | state |
-| Undelivered scrobbles | `scrobble.rs` | `lastfm_queue.json`, `listenbrainz_queue.json` | JSON | state |
+| Undelivered scrobbles | `integrations/scrobble/` | `lastfm_queue.json`, `listenbrainz_queue.json` | JSON | state |
 
 ## Where the directories are
 
 `store.rs` has the two functions that decide:
 
-<span class="filename">Filename: src/store.rs</span>
+<span class="filename">Filename: src/data/store.rs</span>
 
 ```rust,ignore
 pub fn config_base() -> Option<PathBuf> {
@@ -40,7 +40,7 @@ The audio cache is separate: `<cache dir>/drift/audio`.
 
 Every JSON and TOML file is written through one helper:
 
-<span class="filename">Filename: src/store.rs</span>
+<span class="filename">Filename: src/data/store.rs</span>
 
 ```rust,ignore
 pub fn write_atomic(path: &Path, text: &str) -> Result<()> {
@@ -82,7 +82,7 @@ Several Drift windows may write `playlists.json` at once. A naive "write my whol
 3. For each playlist that differs between `base` and the in-memory copy (*my* changes), it applies that change to the disk version. Playlists that only *another* window changed are left as the other window wrote them.
 4. It writes the merged result and sets `base` to it.
 
-<span class="filename">Filename: src/store.rs</span>
+<span class="filename">Filename: src/data/store.rs</span>
 
 ```rust,ignore
 fn merge(

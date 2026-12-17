@@ -15,13 +15,13 @@ CI builds and tests on Linux, macOS and Windows, and Drift supports all three. T
 
 ## Rules of thumb
 
-* **Spawning a process?** Pass it through `sys::no_window(&mut cmd)` so Windows does not flash a console. `main.rs`, `player.rs` and `ytmusic.rs` all do.
+* **Spawning a process?** Pass it through `sys::no_window(&mut cmd)` so Windows does not flash a console. `main.rs`, `media/player.rs`, `media/ytdlp.rs`, `media/ytmusic/mod.rs` and `integrations/hooks.rs` all do.
 * **Using `libc` or `std::os::unix`?** Gate it with `#[cfg(unix)]` (or `target_os = "linux"` for Linux-only calls) and provide a no-op or alternative for the others, as `Session::claim` does.
 * **Writing a file?** On Windows a rename can fail briefly while an antivirus scanner or indexer holds the file; `write_atomic` retries. Use it.
 * **Typing characters?** Windows reports AltGr as Ctrl+Alt. Use `is_ctrl` rather than checking `CONTROL` yourself.
 * **Paths in config?** `~` is expanded by `resolve_dir`. Do not assume `/`.
 * **Hooks and external programs?** Run without a shell so behavior matches everywhere.
-* **Windows named pipes** cannot be read with a blocking call while writing from a clone of the handle. Keep using the polling reader in `player.rs`.
+* **Windows named pipes** cannot be read with a blocking call while writing from a clone of the handle. Keep using the polling reader in `media/player.rs`.
 
 ## The `sys` module
 

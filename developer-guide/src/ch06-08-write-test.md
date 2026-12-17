@@ -5,12 +5,12 @@
 | Kind | Where | Use for |
 | --- | --- | --- |
 | Pure unit tests | `#[cfg(test)] mod tests` in the module | Parsers, formatting, merging, anything that needs no `App`. Prefer these. |
-| App tests | `src/app/tests.rs` | Behavior across keys, state and persistence. |
-| Render tests | `src/ui.rs` tests | Layout using ratatui's `TestBackend`. |
+| App tests | `src/app/tests/mod.rs` | Behavior across keys, state and persistence. |
+| Render tests | `src/ui/tests/` tests | Layout using ratatui's `TestBackend`. |
 
 ## The app test harness
 
-`src/app/tests.rs` has two helpers:
+`src/app/tests/mod.rs` has two helpers:
 
 ```rust,ignore
 fn track(id: &str, title: &str) -> Track { /* a Track with duration 100 */ }

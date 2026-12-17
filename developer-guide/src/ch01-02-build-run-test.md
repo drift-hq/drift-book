@@ -32,7 +32,7 @@ $ cargo fmt && cargo clippy && cargo build && cargo test
 
 Drift keeps tests next to the code they cover, in `#[cfg(test)] mod tests` blocks at the bottom of each file. Most modules have a few small unit tests; for example `model.rs` tests clock parsing and artist splitting, `session.rs` tests how bad saved data is repaired, and `local.rs` scans a temporary folder.
 
-Behavior that needs a whole `App` lives in `src/app/tests.rs`, and the panel layout is drawn into a test buffer and checked in `src/ui.rs`. The [Write an App Test](ch06-08-write-test.md) recipe shows how to add to them.
+Behavior that needs a whole `App` lives in `src/app/tests/mod.rs`, and the panel layout is drawn into a test buffer and checked in `src/ui/tests/`. The [Write an App Test](ch06-08-write-test.md) recipe shows how to add to them.
 
 ## Running a single test
 

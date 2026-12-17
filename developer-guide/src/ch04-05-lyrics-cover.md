@@ -4,7 +4,7 @@ Both features follow the same recipe: **fetch lazily, tag the answer with the so
 
 ## Lyrics
 
-`src/lyrics.rs` talks to [LRCLIB](https://lrclib.net), a free lyrics database that stores timestamped (*synced*) lyrics.
+`src/media/lyrics.rs` talks to [LRCLIB](https://lrclib.net), a free lyrics database that stores timestamped (*synced*) lyrics.
 
 ### Fetching
 
@@ -21,7 +21,7 @@ Both features follow the same recipe: **fetch lazily, tag the answer with the so
 
 ### Following along
 
-<span class="filename">Filename: src/lyrics.rs</span>
+<span class="filename">Filename: src/media/lyrics.rs</span>
 
 ```rust,ignore
 pub fn active(&self, position: f64) -> Option<usize> {
@@ -41,7 +41,7 @@ pub fn active(&self, position: f64) -> Option<usize> {
 
 ## Cover art
 
-`src/cover.rs` downloads the song's thumbnail and prepares it.
+`src/media/cover.rs` downloads the song's thumbnail and prepares it.
 
 1. `fetch(id)` downloads the YouTube thumbnail for a valid id. It retries a few times and **rejects truncated JPEGs**: a cut-off file still decodes (the decoder fills in the rest), which would show only the top of a cover, so it requires a JPEG start marker and end marker.
 2. `trim_black_bars` removes the black letterbox bars that YouTube thumbnails often have. A row or column counts as bar if every pixel channel is at most 24. It crops a couple of extra pixels next to the bar (JPEG smears edges) and leaves the image alone if cropping would remove half of it, which usually means the cover is just dark.

@@ -1,12 +1,12 @@
 # The Playback Engine
 
-Drift does not decode audio. It starts **mpv** in the background and tells it what to do. Two files make up the engine: `src/player.rs` (the lowest layer, no knowledge of `App`) and `src/app/engine.rs` (the glue that applies mpv's events to `App`).
+Drift does not decode audio. It starts **mpv** in the background and tells it what to do. Two files make up the engine: `src/media/player.rs` (mpv and its IPC, with `src/media/ytdlp.rs` beside it for yt-dlp; no knowledge of `App`) and `src/app/engine.rs` (the glue that applies mpv's events to `App`).
 
 ## Starting mpv
 
 `Player::spawn` launches mpv as a child process:
 
-<span class="filename">Filename: src/player.rs</span>
+<span class="filename">Filename: src/media/player.rs</span>
 
 ```rust,ignore
 cmd.args([
@@ -90,7 +90,7 @@ mpv rarely tells you *why* a load failed. The reader thread keeps the most recen
 
 ## Resolving a stream
 
-`resolve_stream(id, &Audio)` turns a video id into a URL mpv can play:
+`resolve_stream(id, &Audio)` (in `src/media/ytdlp.rs`) turns a video id into a URL mpv can play:
 
 1. **Cache.** `URL_TTL` is four hours and `CACHE_CAPACITY` is 64 entries. A hit returns immediately. When the cache is full, expired entries are dropped before inserting.
 2. **In-flight de-duplication.** A global set of ids being resolved means that if the prefetcher is already resolving a song and you press `Enter` on it, the second call *waits* (polling every 50 ms, up to 60 s) instead of running yt-dlp twice.
@@ -132,7 +132,7 @@ pub(super) fn load_track(&mut self, id: &str, duration: Option<u32>) {
     } else {
         None
     };
-    match on_disk.or_else(|| player::cached_audio(id)) {
+    match on_disk.or_else(|| ytdlp::cached_audio(id)) {
         Some(path) => self.on_audio(id.to_string(), Ok(path)),
         None if local::is_local_id(id) => self.on_audio(id.to_string(), Err(/* gone */)),
         None if self.audio.should_download(duration) => self.fetch_audio(id),

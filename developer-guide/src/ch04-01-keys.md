@@ -1,6 +1,6 @@
 # Key Handling and the Keymap
 
-Normal-mode keys are *data*, not a giant `match` on characters. `src/keys.rs` defines the vocabulary and `src/app/input.rs` acts on it.
+Normal-mode keys are *data*, not a giant `match` on characters. `src/config/keys.rs` defines the vocabulary and `src/app/input.rs` acts on it.
 
 ## Pieces
 
@@ -12,7 +12,7 @@ Normal-mode keys are *data*, not a giant `match` on characters. `src/keys.rs` de
 | `Keys` | What the user writes in `config.toml`: one string or a list of strings. |
 | `DEFAULTS` | A table of `("config name", Action, &["default keys"])`. The single source of truth for names and defaults. |
 
-<span class="filename">Filename: src/keys.rs</span>
+<span class="filename">Filename: src/config/keys.rs</span>
 
 ```rust,ignore
 const DEFAULTS: &[(&str, Action, &[&str])] = &[

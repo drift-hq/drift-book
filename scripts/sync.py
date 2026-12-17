@@ -5,7 +5,7 @@ Usage: scripts/sync.py /path/to/drift
 
 Updates:
   * the hooks guide, MPRIS guide and changelog (copied from the Drift repo)
-  * the default key tables (generated from src/keys.rs)
+  * the default key tables (generated from src/config/keys.rs)
 """
 import re
 import sys
@@ -19,7 +19,7 @@ root = Path(__file__).resolve().parent.parent
 dev = root / "developer-guide" / "src"
 usr = root / "user-guide" / "src"
 
-for needed in ("src/keys.rs", "docs/hooks.md", "docs/mpris.md", "CHANGELOG.md"):
+for needed in ("src/config/keys.rs", "docs/hooks.md", "docs/mpris.md", "CHANGELOG.md"):
     if not (drift / needed).exists():
         sys.exit(f"{drift / needed} not found; is that a Drift checkout?")
 
@@ -48,7 +48,7 @@ write(dev / "appendix-10-changelog.md", (drift / "CHANGELOG.md").read_text())
 write(usr / "ref-hooks.md", hooks)
 write(usr / "ref-mpris.md", mpris_user)
 
-keys_rs = (drift / "src/keys.rs").read_text()
+keys_rs = (drift / "src/config/keys.rs").read_text()
 defaults = re.search(r"const DEFAULTS.*?\];", keys_rs, re.S).group(0)
 rows = re.findall(r'\("(\w+)",\s*Action::(\w+),\s*&\[(.*?)\]\)', defaults, re.S)
 needs_block = re.search(r"fn needs_row.*?matches!\(\s*self,(.*?)\)\s*\}", keys_rs, re.S)

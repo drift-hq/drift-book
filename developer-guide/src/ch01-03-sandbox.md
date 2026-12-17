@@ -22,7 +22,7 @@ Because the sandbox has no `config.toml`, the first-run wizard opens. Press `Esc
 
 * **`DRIFT_MPV_ARGS`** adds extra arguments to the mpv command line, split on whitespace. For example `DRIFT_MPV_ARGS="--audio-device=null"` stops audio from playing while you test other things. (`YTM_MPV_ARGS`, from the project's earlier name, still works as a fallback.)
 * **Two copies at once.** You can run several Drift windows. Only the first one owns the saved session, so a second sandboxed or unsandboxed copy will not clobber it. See [Persistence](ch03-05-persistence.md).
-* **Tests and the sandbox.** The big app test in `src/app/tests.rs` points both variables at a temporary folder before it builds an `App`. Other tests, such as the UI tests, also construct an `App`. If you want to be certain `cargo test` never reads your real files, export the two variables before you run it.
+* **Tests and the sandbox.** The big app test in `src/app/tests/mod.rs` points both variables at a temporary folder before it builds an `App`. Other tests, such as the UI tests, also construct an `App`. If you want to be certain `cargo test` never reads your real files, export the two variables before you run it.
 
 ## Looking at what Drift wrote
 

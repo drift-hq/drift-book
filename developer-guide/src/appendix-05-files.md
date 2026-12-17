@@ -12,10 +12,10 @@ Defaults on Linux. macOS and Windows use the platform's own config, cache and lo
 | Saved session | `session.json` | state `~/.local/state/drift/` | Drift | `session.rs` |
 | Session lock | `session.lock` | state | Drift (Unix) | `session.rs` |
 | Listening history | `history.json` | state | Drift | `history.rs` |
-| Undelivered scrobbles | `lastfm_queue.json`, `listenbrainz_queue.json` | state | Drift | `scrobble.rs` |
-| Playback cache | `audio/<id>.<ext>` | cache `~/.cache/drift/` | Drift | `player.rs` |
-| mpv socket | `drift-<pid>.sock` | runtime dir (or temp) | Drift | `player.rs` |
-| Downloads | `Artist - Title [id].<ext>` | `audio.download_dir` | Drift | `player.rs` |
+| Undelivered scrobbles | `lastfm_queue.json`, `listenbrainz_queue.json` | state | Drift | `scrobble/` |
+| Playback cache | `audio/<id>.<ext>` | cache `~/.cache/drift/` | Drift | `ytdlp.rs` |
+| mpv socket | `drift-<pid>.sock` | runtime dir (or temp) | Drift | `media/player.rs` |
+| Downloads | `Artist - Title [id].<ext>` | `audio.download_dir` | Drift | `ytdlp.rs` |
 
 Temporary files named `*.tmp` appear briefly during atomic writes. Files that fail to parse are kept as `*.bak`.
 

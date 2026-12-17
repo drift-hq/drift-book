@@ -11,7 +11,7 @@ Use `cargo fmt` with the default configuration and keep `cargo clippy` and `carg
 1. **Only the main thread touches `App`.** Background work reports through `AppEvent`. See [Threads and Events](ch02-02-threads-and-events.md).
 2. **Tag asynchronous requests** and ignore stale answers.
 3. **Leaf modules do not know `App`.** `player`, `ytmusic`, `store`, `lyrics`, `cover` and friends take plain arguments and return plain values.
-4. **`ui.rs` reads state, it does not change it** (apart from widget state).
+4. **`ui/` reads state, it does not change it** (apart from widget state).
 5. **Slow means a thread.** Anything that does I/O or spawns a process must not run in `on_key`, `on_event` or `draw`.
 
 ## Errors
@@ -38,7 +38,7 @@ Use `cargo fmt` with the default configuration and keep `cargo clippy` and `carg
 
 ## Platform code
 
-Keep `cfg` blocks out of general code. Put per-OS shims in `src/sys.rs` (or a small private module like `ipc` in `player.rs`). See [Cross-Platform Notes](ch07-05-cross-platform.md).
+Keep `cfg` blocks out of general code. Put per-OS shims in `src/sys.rs` (or a small private module like `ipc` in `media/player.rs`). See [Cross-Platform Notes](ch07-05-cross-platform.md).
 
 ## Tests
 

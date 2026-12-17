@@ -1,10 +1,10 @@
 # The Command Line
 
-Pressing `:` opens a prompt that accepts text commands. The same prompt, opened with `/`, is the search box. Both are handled by `key_command` in `src/app/command_line.rs`. Parsing lives in `src/command.rs`, which has no dependency on `App`.
+Pressing `:` opens a prompt that accepts text commands. The same prompt, opened with `/`, is the search box. Both are handled by `key_command` in `src/app/command_line.rs`. Parsing lives in `src/app/command.rs`, which has no dependency on `App`.
 
 ## From text to `Command` to behavior
 
-<span class="filename">Filename: src/command.rs</span>
+<span class="filename">Filename: src/app/command.rs</span>
 
 ```rust,ignore
 pub fn parse(line: &str) -> Result<Option<Command>, String> {
@@ -67,7 +67,7 @@ pub(super) fn exec(&mut self, cmd: Command) {
 
 `complete(dir)` implements the cycling behavior. The first Tab remembers the typed prefix in `cmd_cycle`, then each Tab steps through the matches and writes the pick into `cmd_buf`. When there is exactly one match it completes with a trailing space and stops cycling. Completion only works while typing the command *name*: once the line has a space, or in search mode, Tab does nothing.
 
-`command_matches()` feeds the palette popup in the UI, which also shows a one-line description for each command from the `CMD_INFO` table in `ui.rs`.
+`command_matches()` feeds the palette popup in the UI, which also shows a one-line description for each command from the `CMD_INFO` table in `ui/overlays.rs`.
 
 ## Prompt editing keys
 

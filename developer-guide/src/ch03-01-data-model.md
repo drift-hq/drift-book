@@ -1,10 +1,10 @@
 # The Data Model
 
-`src/model.rs` is only about 250 lines. Almost every other module imports something from it.
+`src/data/model.rs` is only about 250 lines. Almost every other module imports something from it.
 
 ## `Track`
 
-<span class="filename">Filename: src/model.rs</span>
+<span class="filename">Filename: src/data/model.rs</span>
 
 ```rust,ignore
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

@@ -1,10 +1,10 @@
 # The First-Run Setup
 
-`src/setup.rs` is a complete mini-application: its own terminal initialisation, event loop, state and drawing. It runs before the player exists and returns an `Outcome`.
+`src/config/setup/mod.rs` is a complete mini-application: its own terminal initialisation, event loop, state and drawing. It runs before the player exists and returns an `Outcome`.
 
 ## When it runs
 
-<span class="filename">Filename: src/setup.rs</span>
+<span class="filename">Filename: src/config/setup/mod.rs</span>
 
 ```rust,ignore
 pub fn needed() -> bool {
@@ -48,5 +48,5 @@ Signing in needs a browser round trip (open a URL, allow access, come back). The
 ## Working on it
 
 * Run `FIRST_RUN=1 cargo run` (debug build) with the [sandbox variables](ch01-03-sandbox.md) set.
-* The wizard has its own drawing helpers (`heading`, `wrap`, `tint`, `bold`, `dim`) that duplicate the style of `ui.rs` rather than importing it, so the two stay independent.
+* The wizard has its own drawing helpers (`heading`, `wrap`, `tint`, `bold`, `dim`) that duplicate the style of `ui/` rather than importing it, so the two stay independent.
 * If you add a config option that new users should be asked about, add a `Step`, extend `Answers`, and update `Config::render` so the written file contains it, with a comment.

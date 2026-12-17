@@ -1,6 +1,6 @@
 # Talking to YouTube Music
 
-`src/ytmusic.rs` is the only module that knows what a YouTube Music response looks like.
+`src/media/ytmusic/mod.rs` is the only module that knows what a YouTube Music response looks like.
 
 ## No login, no key
 
@@ -51,4 +51,4 @@ yt-dlp subprocesses have timeouts, because an unresponsive child would otherwise
 
 ## Writing a parser test
 
-The parse functions take `&Value`, so a test can load a trimmed JSON sample with `serde_json::json!` or `from_str` and assert on the tracks. Look at the tests at the bottom of `ytmusic.rs` for the pattern. Keep samples small: include only the keys the parser reads.
+The parse functions take `&Value`, so a test can load a trimmed JSON sample with `serde_json::json!` or `from_str` and assert on the tracks. Look at the tests in `src/media/ytmusic/tests.rs` for the pattern. Keep samples small: include only the keys the parser reads.

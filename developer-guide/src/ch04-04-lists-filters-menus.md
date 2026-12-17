@@ -20,11 +20,11 @@ The two "song" helpers solve a common question: *which song does `f` mean?* When
 
 ## The live filter
 
-`/` on the **Queue** or **Playlists** tab (including inside an open playlist) opens an incremental filter instead of a search. The code is in `src/app/filtering.rs` and `src/filter.rs`.
+`/` on the **Queue** or **Playlists** tab (including inside an open playlist) opens an incremental filter instead of a search. The code is in `src/app/filtering.rs` and `src/data/filter.rs`.
 
 ### Matching
 
-<span class="filename">Filename: src/filter.rs</span>
+<span class="filename">Filename: src/data/filter.rs</span>
 
 ```rust,ignore
 pub fn parse(text: &str) -> Option<Query> {
